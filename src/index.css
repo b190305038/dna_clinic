@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+@theme {
+  /* DNA Health Communications brand: logo tan #B09981 */
+  --color-brand-50: #f7f4f0;
+  --color-brand-100: #f0ebe5;
+  --color-brand-200: #e4dcd4;
+  --color-brand-300: #d1c4b6;
+  --color-brand-400: #c0ad9a;
+  --color-brand-500: #b09981;
+  --color-brand-600: #8d7a67;
+  --color-brand-700: #716253;
+  --color-brand-800: #584c40;
+  --color-brand-900: #433a31;
+  --color-brand-950: #2a251f;
+  /* warm neutrals so greys match the brand */
+  --color-slate-50: #fafaf9;
+  --color-slate-100: #f5f5f4;
+  --color-slate-200: #e7e5e4;
+  --color-slate-300: #d6d3d1;
+  --color-slate-400: #a8a29e;
+  --color-slate-500: #78716c;
+  --color-slate-600: #57534e;
+  --color-slate-700: #44403c;
+  --color-slate-800: #292524;
+  --color-slate-900: #1c1917;
+  --color-ink: #2b2722;
+  --color-muted: #736a60;
+  --color-line: #e6e0d8;
+  --color-canvas: #f7f5f2;
+  --color-ok: #16845b;
+  --color-warn: #b7791f;
+  --color-danger: #b42318;
+  /* type scale (audit UX-01): use these instead of arbitrary text-[Npx] sizes; Tailwind's xs (12px), sm (14px) and base stay */
+  --text-2xs: 10.5px;
+  --text-2xs--line-height: 14px;
+  --text-caption: 11.5px;
+  --text-caption--line-height: 16px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-title: 15px;
+  --text-title--line-height: 22px;
+  --text-display: 24px;
+  --text-display--line-height: 1.2;
+  --font-sans: 'Inter', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+  --font-bn: 'Noto Sans Bengali', 'Inter', sans-serif;
+  --font-doc: 'Inter', 'Noto Sans Bengali', Arial, sans-serif;
+  --shadow-card: 0 1px 2px rgba(43, 39, 34, 0.04), 0 1px 3px rgba(43, 39, 34, 0.07);
+  --shadow-pop: 0 12px 32px -8px rgba(43, 39, 34, 0.22), 0 2px 6px rgba(43, 39, 34, 0.08);
+  --animate-in: fade-in 0.16s ease-out;
+  --animate-pop: pop-in 0.16s ease-out;
+  --animate-slide: slide-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-canvas text-ink antialiased;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+:focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+::selection { background: var(--color-brand-200); }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #d6cdc2 transparent; }
+.lang-bn { font-family: var(--font-bn); }
+
+/* ---------- inputs ---------- */
+/* In a cascade layer so utility classes (w-44, pl-9, h-8 …) passed next to .field win, as expected. */
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-slate-400 shadow-[0_1px_0_rgba(43,39,34,0.02)] transition;
+    @apply focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  select.field { @apply pr-8 appearance-none bg-no-repeat; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2362758a' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right 0.6rem center; }
+
+  /* compact pill dropdown for filter bars: sized to its content, tinted while a filter is applied */
+  .filter-select {
+    @apply h-9 max-w-[15rem] min-w-0 cursor-pointer appearance-none truncate rounded-full border border-line bg-white bg-no-repeat pr-8 pl-3.5 text-[13px] font-medium text-slate-600 shadow-[0_1px_0_rgba(43,39,34,0.03)] transition;
+    @apply hover:border-slate-300 hover:bg-slate-50 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none;
+    field-sizing: content;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%238a8178' stroke-width='2.2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.7rem center;
+  }
+  .filter-select.is-on { @apply border-brand-300 bg-brand-50 text-brand-800 hover:bg-brand-100/70; background-image: none; }
+  .filter-select option { @apply font-normal text-ink; }
+}
+
+/* ---------- A4 document ---------- */
+.a4 {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  color: #111827;
+  font-family: var(--font-doc);
+  font-size: 10.5pt;
+  line-height: 1.42;
+  box-sizing: border-box;
+  position: relative;
+}
+.a4 * { box-sizing: border-box; }
+.doc-edit {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  resize: none;
+  font: inherit;
+  color: inherit;
+  padding: 1px 3px;
+  margin: 0 -3px;
+  border-radius: 4px;
+  overflow: hidden;
+  line-height: inherit;
+  display: block;
+}
+.doc-edit:hover { background: rgba(176, 153, 129, 0.08); }
+.doc-edit:focus { outline: none; background: rgba(176, 153, 129, 0.12); box-shadow: 0 0 0 1.5px #b09981; }
+.doc-edit::placeholder { color: #9fb0bf; font-style: italic; }
+.avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+.page-break-guide {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  border-top: 2px dashed #f59e0b;
+  pointer-events: none;
+}
+.page-break-guide span {
+  position: absolute; right: 0; top: -11px; background: #f59e0b; color: white; font: 600 10px/1 Inter, sans-serif; padding: 4px 6px; border-radius: 4px;
+}
+
+#print-root { display: none; }
+
+@page { size: A4 portrait; margin: 0; }
+
+@media print {
+  html, body { background: #fff !important; height: auto; }
+  body > *:not(#print-root) { display: none !important; }
+  #print-root { display: block !important; }
+  #print-root .a4 { box-shadow: none !important; margin: 0 !important; border: 0 !important; }
+  #print-root .a4 + .a4 { break-before: page; }
+  .no-print { display: none !important; }
+  .print-receipt { width: 210mm; padding: 14mm; }
+}

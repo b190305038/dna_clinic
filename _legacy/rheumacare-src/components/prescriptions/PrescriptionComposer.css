@@ -1,0 +1,178 @@
+.rc-rx-compose {
+  max-width: 1180px;
+}
+
+.rc-rx-compose .rc-prescription-sheet__paper {
+  min-height: 1050px;
+  overflow: visible;
+}
+
+.rc-rx-compose .rc-prescription-sheet__doctor h2 {
+  margin: 7px 0 6px;
+  font-family: var(--app-font-serif, Georgia, serif);
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.rc-rx-compose__profile-link {
+  display: inline-block;
+  margin-top: 9px;
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rc-rx-compose__patient {
+  display: block;
+  padding: 18px 20px;
+}
+
+.rc-rx-compose__patient > div:first-child {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
+.rc-rx-compose__patient > div:first-child > div {
+  min-width: 0;
+}
+
+.rc-rx-compose__patient [role="combobox"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.rc-rx-compose__patient [role="combobox"] > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-rx-compose__patient label,
+.rc-rx-compose label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+
+.rc-rx-compose__patient .rc-rx-compose__department {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  text-transform: capitalize;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rc-rx-compose__body {
+  grid-template-columns: minmax(0, 38%) minmax(0, 62%);
+  margin-top: 27px;
+}
+
+.rc-rx-compose__clinical {
+  gap: 18px;
+}
+
+.rc-rx-compose__treatment {
+  gap: 14px;
+}
+
+.rc-rx-compose__clinical > div,
+.rc-rx-compose__treatment > div {
+  width: 100%;
+  min-width: 0;
+}
+
+.rc-rx-compose__clinical .rounded-xl,
+.rc-rx-compose__treatment .rounded-xl {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.rc-rx-compose__clinical [class*="CardHeader"],
+.rc-rx-compose__treatment [class*="CardHeader"] {
+  border-color: var(--rc-line);
+}
+
+.rc-rx-compose__clinical .border-b,
+.rc-rx-compose__treatment .border-b {
+  border-color: var(--rc-line);
+}
+
+.rc-rx-compose__clinical .p-6,
+.rc-rx-compose__treatment .p-6 {
+  padding-inline: 0;
+}
+
+.rc-rx-compose__clinical textarea,
+.rc-rx-compose__clinical input,
+.rc-rx-compose__treatment textarea,
+.rc-rx-compose__treatment input,
+.rc-rx-compose__patient input {
+  background: white;
+}
+
+.rc-rx-compose__clinical button,
+.rc-rx-compose__treatment button {
+  white-space: normal;
+}
+
+.rc-rx-compose__treatment [role="combobox"] {
+  min-height: 40px;
+  height: auto;
+  text-align: left;
+}
+
+.rc-rx-compose__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1000;
+  margin-top: 0;
+  padding: 14px 18px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  background: hsl(var(--background) / .97);
+  box-shadow: 0 -6px 26px hsl(var(--foreground) / .08);
+}
+
+@media (max-width: 950px) {
+  .rc-rx-compose__body {
+    grid-template-columns: 1fr;
+  }
+  .rc-rx-compose__clinical {
+    display: flex;
+    padding: 0 0 22px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rc-line);
+  }
+  .rc-rx-compose__treatment {
+    padding: 24px 0 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .rc-rx-compose .rc-prescription-sheet__header {
+    grid-template-columns: 1fr auto;
+  }
+  .rc-rx-compose__patient {
+    margin-inline: 14px;
+  }
+  .rc-rx-compose__patient > div:first-child {
+    grid-template-columns: 1fr;
+  }
+  .rc-rx-compose__actions button {
+    flex: 1 1 auto;
+  }
+}
+
+@media print {
+  .rc-rx-compose { display: none !important; }
+}
